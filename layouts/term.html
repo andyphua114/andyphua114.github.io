@@ -1,0 +1,4 @@
+{{ define "scripts" }}{{ partial "archive-script.html" . }}{{ end }}
+{{ define "main" }}
+  {{ partial "archive.html" (dict "page" . "posts" .RegularPages "tag" .Data.Term) }}
+{{ end }}

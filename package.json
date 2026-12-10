@@ -1,0 +1,19 @@
+{
+  "name": "andy-phua-portfolio",
+  "private": true,
+  "config": {
+    "hugoVersion": "0.172.0"
+  },
+  "scripts": {
+    "build": "node scripts/hugo.mjs --environment production --cleanDestinationDir --noBuildLock && pagefind --site public && npm run verify",
+    "dev": "node scripts/hugo.mjs server --buildDrafts --renderToMemory --noBuildLock",
+    "preview": "node scripts/preview.mjs",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

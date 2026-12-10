@@ -1,0 +1,12 @@
+<header class="site-head">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="{{ site.Home.RelPermalink }}"{{ if or .IsHome (eq .Section "posts") (eq .Section "tags") }} aria-current="{{ if .IsHome }}page{{ else }}location{{ end }}"{{ end }}>Writing</a>
+    {{ with site.GetPage "projects" }}<a href="{{ .RelPermalink }}"{{ if eq $.Section "projects" }} aria-current="page"{{ end }}>Projects</a>{{ end }}
+    {{ with site.GetPage "about" }}<a href="{{ .RelPermalink }}"{{ if eq $.Section "about" }} aria-current="page"{{ end }}>About</a>{{ end }}
+    <button class="theme" type="button" aria-label="Toggle colour theme" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.7 15.2A9 9 0 0 1 8.8 3.3 9 9 0 1 0 20.7 15.2Z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    </button>
+  </nav>
+</header>

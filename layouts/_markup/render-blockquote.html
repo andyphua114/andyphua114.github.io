@@ -1,0 +1,8 @@
+{{ if eq .Type "alert" }}
+  <blockquote class="callout">
+    <p><strong>{{ or .AlertTitle (title .AlertType) }}</strong></p>
+    {{ .Text }}
+  </blockquote>
+{{ else }}
+  <blockquote>{{ .Text }}</blockquote>
+{{ end }}

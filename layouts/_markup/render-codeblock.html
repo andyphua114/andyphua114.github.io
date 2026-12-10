@@ -1,0 +1,7 @@
+<div class="codebox">
+  <div class="codehead" data-pagefind-ignore>
+    <span>{{ or .Type "Text" }}</span>
+    <button class="copy" type="button" hidden>Copy</button>
+  </div>
+  {{ (transform.HighlightCodeBlock .).Wrapped }}
+</div>

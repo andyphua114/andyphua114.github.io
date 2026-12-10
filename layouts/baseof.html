@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := printf "%s · %s" .Title site.Title }}
+  {{ if .IsHome }}{{ $title = printf "Writing · %s" site.Title }}{{ end }}
+  {{ $description := or .Description (.Summary | plainify | htmlUnescape) site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+  {{ with .Params.image }}
+    {{ $image := . | absURL }}
+    {{ with $.Resources.GetMatch . }}{{ $image = .Permalink }}{{ end }}
+    <meta property="og:image" content="{{ $image }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {{ else }}
+    <meta name="twitter:card" content="summary">
+  {{ end }}
+  {{ with resources.Get "js/theme.js" | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ with resources.Get "css/editorial.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "js/site.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+  {{ if and .IsPage (eq .Section "posts") }}
+    {{ $rendered := .Content }}
+    {{ if .Store.Get "hasMath" }}
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+      <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous" defer></script>
+      {{ with resources.Get "js/math.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+    {{ end }}
+    {{ if .Store.Get "hasMermaid" }}
+      {{ with resources.Get "js/diagrams.js" | fingerprint }}<script src="{{ .RelPermalink }}" type="module"></script>{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ block "scripts" . }}{{ end }}
+  {{ if and hugo.IsProduction site.Config.Services.GoogleAnalytics.ID }}
+    {{ partial "google_analytics.html" . }}
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    {{ partial "navigation.html" . }}
+    <main class="page" id="main" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-foot">
+      <span>© {{ site.Params.author }}</span>
+      <div class="foot-links">
+        <a href="{{ site.Params.github }}">GitHub ↗</a>
+        <a href="{{ site.Params.linkedin }}">LinkedIn ↗</a>
+        <a href="{{ "index.xml" | relURL }}">RSS ↗</a>
+      </div>
+    </footer>
+  </div>
+  <button class="top-button" type="button" hidden aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
+  </button>
+</body>
+</html>

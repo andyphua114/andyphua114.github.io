@@ -1,0 +1,24 @@
+# Hugo default output directory
+/public
+/.hugo_build.lock
+/resources/_gen/
+/node_modules/
+/.local/
+
+# Local rollout notes and design reference
+/IMPLEMENTATION_PLAN.md
+/MIGRATION.md
+/design/editorial-v2.html
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# MacOS
+.DS_Store
+
+# exampleSite
+exampleSite/themes
+exampleSite/public

@@ -1,0 +1,40 @@
+baseURL = 'https://andyphua114.github.io/'
+locale = 'en-SG'
+timeZone = 'Asia/Singapore'
+title = 'Andy Phua'
+
+[pagination]
+pagerSize = 10
+
+[taxonomies]
+tag = 'tags'
+
+[frontmatter]
+lastmod = ['lastmod', 'date']
+
+[params]
+author = 'Andy Phua'
+description = "Notes on technology, engineering and things I'm learning."
+github = 'https://github.com/andyphua114'
+linkedin = 'https://www.linkedin.com/in/andy-phua-027237224/'
+
+[markup.highlight]
+noClasses = false
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+inline = [['\(', '\)']]
+block = [['\[', '\]'], ['$$', '$$']]
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = true
+
+[related]
+includeNewer = true

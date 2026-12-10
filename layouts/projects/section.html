@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="archive-intro">{{ .Description }}</p>
+  {{ range hugo.Data.projects }}
+    {{ $project := . }}
+    <section class="project-row" id="project-{{ .id }}">
+      <h2>{{ .title }}</h2>
+      <p>{{ .description }}</p>
+      {{ with .tags }}<div class="post-meta">{{ delimit . " · " }}</div>{{ end }}
+      <div class="project-links">
+        {{ with .github }}<a href="{{ . }}">GitHub ↗</a>{{ end }}
+        {{ with .demo }}<a href="{{ . }}">Live demo ↗</a>{{ end }}
+        {{ with .detail }}<a href="{{ . }}">Project details →</a>{{ end }}
+        {{ range (where site.RegularPages "Params.project" $project.id).ByDate.Reverse }}
+          {{ $post := . }}
+          {{ $label := .Title }}
+          {{ with $project.articleLabels }}{{ $label = or (index . $post.File.ContentBaseName) $label }}{{ end }}
+          <a href="{{ .RelPermalink }}">{{ $label }} →</a>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  <p class="project-more"><a href="{{ site.Params.github }}">More on GitHub ↗</a></p>
+{{ end }}
