@@ -620,6 +620,10 @@ blockquote > :last-child { margin-bottom: 0 !important; }
   .article-content h2 { font-size: 25px; }
   .figure.wide { left: auto; width: 100%; transform: none; }
   pre { font-size: 12px; }
+  .codebox pre {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   .top-button { right: 12px; bottom: 16px; width: 38px; height: 38px; }
   .site-foot { font-size: 11px; }
   .foot-links { gap: 12px; }
