@@ -1,0 +1,1 @@
+{{ with resources.Get "js/archive.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

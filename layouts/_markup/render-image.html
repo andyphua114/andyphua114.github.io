@@ -1,0 +1,13 @@
+{{- $src := .Destination -}}
+{{- $url := urls.Parse $src -}}
+{{- if not $url.IsAbs -}}
+  {{- with .Page.Resources.Get $url.Path -}}
+    {{- $src = replace $src $url.Path .RelPermalink 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- if .IsBlock -}}<figure class="figure">{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- if .IsBlock -}}
+  {{- with .Title -}}<figcaption>{{ . }}</figcaption>{{- end -}}
+  </figure>
+{{- end -}}

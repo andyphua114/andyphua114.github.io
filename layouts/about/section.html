@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <section class="about">
+    <h1 class="page-title">Hello, I'm Andy.</h1>
+    {{ .Content }}
+    <div class="about-links">
+      <a href="{{ site.Params.linkedin }}">LinkedIn ↗</a>
+      <a href="{{ site.Params.github }}">GitHub ↗</a>
+    </div>
+  </section>
+{{ end }}

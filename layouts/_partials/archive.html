@@ -1,0 +1,51 @@
+{{ $tag := .tag }}
+{{ $pager := .page.Paginate .posts.ByDate.Reverse }}
+<div class="archive" data-search-index="{{ "pagefind/pagefind.js" | relURL }}" data-tag="{{ $tag }}" data-page-size="{{ $pager.PagerSize }}">
+  <h1 class="page-title">Writing</h1>
+  <p class="archive-intro">{{ site.Params.description }}</p>
+  <form class="search-wrap" role="search" hidden>
+    <label class="sr-only" for="search">Search writing</label>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input class="search" id="search" name="q" type="search" placeholder="Search writing…" autocomplete="off">
+    <kbd>Ctrl / ⌘ K</kbd>
+  </form>
+  {{ with site.Taxonomies.tags.ByCount }}
+    <nav class="filters" aria-label="Filter by tag">
+      <a class="filter" href="{{ site.Home.RelPermalink }}"{{ if not $tag }} aria-current="true"{{ end }}>All</a>
+      {{ range $i, $_ := . }}
+        <a class="filter" href="{{ .Page.RelPermalink }}" data-tag-link="{{ .Term }}"{{ if eq $tag .Term }} aria-current="true"{{ end }}{{ if and (ge $i 5) (ne $tag .Term) }} data-more-tag{{ end }}>{{ .Page.Data.Term }}</a>
+      {{ end }}
+      {{ if gt (len .) 5 }}<button class="all-tags" type="button" aria-expanded="false" hidden>All tags +</button>{{ end }}
+    </nav>
+  {{ end }}
+  <p class="status" role="status" hidden></p>
+  <div class="archive-results">
+    {{ range $pager.Pages.GroupByDate "2006" }}
+      <h2 class="year">{{ .Key }}</h2>
+      {{ range .Pages }}{{ partial "post-row.html" . }}{{ end }}
+    {{ else }}
+      <p class="empty">No articles yet.</p>
+    {{ end }}
+    {{ if gt $pager.TotalPages 1 }}
+      <nav class="pager" aria-label="Writing pages">
+        {{ with $pager.Prev }}<a href="{{ .URL }}">← Newer posts</a>{{ else }}<span></span>{{ end }}
+        <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+        {{ with $pager.Next }}<a href="{{ .URL }}">Older posts →</a>{{ else }}<span></span>{{ end }}
+      </nav>
+    {{ end }}
+  </div>
+  <div class="search-results" hidden></div>
+  <nav class="pager search-pager" aria-label="Search results pages" hidden>
+    <button type="button" data-direction="previous">← Previous</button>
+    <span></span>
+    <button type="button" data-direction="next">Next →</button>
+  </nav>
+  <template class="search-row">
+    <article class="post-row">
+      <div class="date"><time></time><span class="reading-time"></span></div>
+      <a class="post-title"></a>
+      <p></p>
+      <div class="post-meta"></div>
+    </article>
+  </template>
+</div>

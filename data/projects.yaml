@@ -1,0 +1,14 @@
+- id: table-transformer
+  title: Table Transformer fine-tuning and evaluation
+  description: Fine-tuning and evaluating table detection and structure recognition models for domain-specific documents.
+  tags: [Python, Document AI]
+  github: https://github.com/andyphua114/table-transformer-finetune-eval
+  articleLabels:
+    2025-09-14-finetune-table-transformer: Fine-tuning guide
+    2025-09-14-annotate-data: Annotation guide
+
+- id: hdb-mop-data
+  title: HDB MOP data
+  description: A personal data project exploring HDB flats and their minimum occupation periods.
+  tags: [Data, Singapore]
+  github: https://github.com/andyphua114/hdb-mop-data

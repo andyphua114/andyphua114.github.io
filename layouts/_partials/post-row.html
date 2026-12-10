@@ -1,0 +1,10 @@
+<article class="post-row">
+  <div class="date"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 Jan" }}</time> · {{ .ReadingTime }} min read</div>
+  <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  <p>{{ .Summary | plainify | htmlUnescape }}</p>
+  {{ with .GetTerms "tags" }}
+    <div class="post-meta">
+      {{ range . }}<a class="tag-link" href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}
+    </div>
+  {{ end }}
+</article>
